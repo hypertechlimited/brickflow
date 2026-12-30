@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Chakra Petch", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #060913;
+    font-family: var(--font-body);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-text-shadow {
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85), 0 0 18px rgba(0, 0, 0, 0.5);
+}
+
+.game-btn-primary {
+  background: #06b6d4;
+  color: #04101a;
+  box-shadow: 0 0 22px rgba(6, 182, 212, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.game-btn-primary:hover {
+  background: #22d3ee;
+  transform: translateY(-1px);
+  box-shadow: 0 0 28px rgba(34, 211, 238, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.game-btn-primary:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* Custom hairline range sliders for Skin Forge */
+input[type="range"].forge-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.25);
+  outline: none;
+}
+
+input[type="range"].forge-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #22d3ee;
+  border: 2px solid #060913;
+  cursor: pointer;
+}
+
+input[type="range"].forge-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #22d3ee;
+  border: 2px solid #060913;
+  cursor: pointer;
+}
+
+/* Subtle custom scrollbar inside modals */
+.forge-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.forge-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.forge-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 9999px;
+}
+
+@keyframes toast-in {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -18px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+.animate-toast-in {
+  animation: toast-in 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes callout-float {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.75);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -85%) scale(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -185%) scale(0.96);
+  }
+}
+
+.animate-callout {
+  animation: callout-float 760ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

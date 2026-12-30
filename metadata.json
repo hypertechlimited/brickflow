@@ -1,0 +1,6 @@
+{
+  "name": "Prism Break",
+  "description": "Fast-paced 3D neon arcade brick-breaker built with pure Three.js procedural geometry, glowing particle effects, dynamic lighting, boss fights every five stages, local high scores, and a live procedural skin generator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
