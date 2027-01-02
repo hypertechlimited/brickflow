@@ -5,7 +5,14 @@ import path from 'path';
 import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
+  // GitHub Pages serves this project under /brickflow/; without a base the
+  // built assets are root-absolute (/assets/...) and 404 there. CI sets
+  // VITE_BASE_PATH=/brickflow/ (see .github/workflows/deploy-pages.yml);
+  // local dev/build keep the default '/'.
+  const rawBase = process.env.VITE_BASE_PATH || '/';
+  const basePath = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
   return {
+    base: basePath,
     plugins: [
       react(),
       tailwindcss(),
